@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Allocations - Smart Campus{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>New Allocation Draft</h2>
+  <form method="post" action="{{ url_for('new_allocation') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <p class="muted">Select halls to include in this allocation:</p>
+    <div style="margin-bottom: 0.75rem;">
+      {% for h in halls %}
+        <label style="display: inline-block; margin-right: 1rem;">
+          <input type="checkbox" name="halls" value="{{ h.hall_id }}" checked>
+          {{ h.name }} ({{ h.capacity }} seats)
+        </label>
+      {% else %}
+        <span class="muted">No exam halls available. Add halls first.</span>
+      {% endfor %}
+    </div>
+    {% if halls %}<button type="submit">Generate Draft</button>{% endif %}
+  </form>
+</div>
+
+<div class="card">
+  <h2>Allocation Batches</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Status</th><th>Seated</th><th>Created</th><th>Confirmed</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for b in batches %}
+      <tr>
+        <td>#{{ b.allocation_id }}</td>
+        <td><span class="badge badge-{{ b.status }}">{{ b.status }}</span></td>
+        <td>{{ b.seated }}</td>
+        <td>{{ b.created_at }}</td>
+        <td>{{ b.confirmed_at or '-' }}</td>
+        <td>
+          <a class="btn" href="{{ url_for('batch', aid=b.allocation_id) }}">View</a>
+          {% if b.status == 'DRAFT' %}
+          <form method="post" action="{{ url_for('delete_batch', aid=b.allocation_id) }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No allocations yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

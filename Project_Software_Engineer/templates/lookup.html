@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Seat Lookup - Smart Campus{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Exam Seat Lookup</h2>
+  <p class="muted">Enter your {{ id_len }}-digit university ID to find your confirmed exam hall and seat.</p>
+  <form method="post" action="{{ url_for('lookup') }}" class="inline-form">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <input type="text" name="university_id" placeholder="e.g. {{ '1' * id_len }}" required maxlength="{{ id_len }}">
+    <button type="submit">Find My Seat</button>
+  </form>
+</div>
+
+{% if searched %}
+<div class="card">
+  {% if result %}
+    <h3>Your Exam Assignment</h3>
+    <p><strong>Hall:</strong> {{ result.hall }}</p>
+    <p><strong>Location:</strong> {{ result.location }}</p>
+    <p><strong>Seat Number:</strong> {{ result.seat }}</p>
+  {% else %}
+    <p class="muted">No confirmed seat assignment found for that university ID.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

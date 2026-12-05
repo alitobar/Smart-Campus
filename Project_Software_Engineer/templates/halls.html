@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Exam Halls - Smart Campus{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Add Exam Hall</h2>
+  <form method="post" action="{{ url_for('halls') }}" class="row">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label>Hall Name<br><input type="text" name="name" required></label>
+    <label>Location<br><input type="text" name="location" required></label>
+    <label>Capacity<br><input type="number" name="capacity" min="1" required style="width: 100px;"></label>
+    <button type="submit">Add Hall</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Import Exam Halls (.xlsx)</h2>
+  <p class="muted">Row 1 = header. Column A = Name, Column B = Location, Column C = Capacity.</p>
+  <form method="post" action="{{ url_for('import_halls') }}" enctype="multipart/form-data" class="inline-form">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <input type="file" name="file" accept=".xlsx" required>
+    <button type="submit">Import Excel</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Exam Halls ({{ halls|length }})</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Location</th><th>Capacity</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for h in halls %}
+      <tr>
+        <td>{{ h.name }}</td>
+        <td>{{ h.location }}</td>
+        <td>{{ h.capacity }}{% if h.max_seat %} <span class="muted">(max used: {{ h.max_seat }})</span>{% endif %}</td>
+        <td>
+          <form method="post" action="{{ url_for('update_hall', hid=h.hall_id) }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <input type="text" name="name" value="{{ h.name }}" required style="width: 110px;">
+            <input type="text" name="location" value="{{ h.location }}" required style="width: 120px;">
+            <input type="number" name="capacity" value="{{ h.capacity }}" min="1" required style="width: 75px;">
+            <button type="submit">Save</button>
+          </form>
+          <form method="post" action="{{ url_for('delete_hall', hid=h.hall_id) }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No halls yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

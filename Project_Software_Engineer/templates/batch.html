@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Allocation #{{ b.allocation_id }} - Smart Campus{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="row" style="justify-content: space-between; align-items: center;">
+    <div>
+      <h2 style="margin-bottom: 0.25rem;">Allocation #{{ b.allocation_id }} <span class="badge badge-{{ b.status }}">{{ b.status }}</span></h2>
+      <div class="muted">Created: {{ b.created_at }}{% if b.confirmed_at %} | Confirmed: {{ b.confirmed_at }}{% endif %}</div>
+    </div>
+    {% if b.status == 'DRAFT' %}
+    <form method="post" action="{{ url_for('confirm', aid=b.allocation_id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <button type="submit" class="btn-ok">Confirm Allocation</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+{% if unassigned %}
+<div class="card">
+  <h3>Unassigned Students ({{ unassigned|length }})</h3>
+  <ul>
+    {% for u in unassigned %}
+      <li>{{ u.university_id }} - {{ u.name }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3>Seat Assignments ({{ rows|length }})</h3>
+  <table>
+    <thead><tr><th>University ID</th><th>Student</th><th>Hall</th><th>Seat</th>{% if b.status != 'ARCHIVED' %}<th>Move Seat</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.university_id }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.hall }}</td>
+        <td>{{ r.seat_number }}</td>
+        {% if b.status != 'ARCHIVED' %}
+        <td>
+          <form method="post" action="{{ url_for('move', asid=r.assignment_id) }}" class="inline-form">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <select name="hall_id">
+              {% for h in halls %}
+                <option value="{{ h.hall_id }}" {% if h.hall_id == r.hall_id %}selected{% endif %}>{{ h.name }} (1-{{ h.capacity }})</option>
+              {% endfor %}
+            </select>
+            <input type="number" name="seat" value="{{ r.seat_number }}" min="1" style="width: 75px;">
+            <button type="submit">Move</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">No seat assignments in this batch.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Audit Log - Smart Campus{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Seat Change Audit Log</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Officer</th><th>Student ID</th><th>Old Seat</th><th>New Seat</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.changed_at }}</td>
+        <td>{{ r.username }}</td>
+        <td>{{ r.university_id or '-' }}</td>
+        <td>{{ r.old_hall }} #{{ r.old_seat }}</td>
+        <td>{{ r.new_hall }} #{{ r.new_seat }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">No seat changes recorded yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

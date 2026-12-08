@@ -13,7 +13,7 @@ A web-based examination management system built for the **Software Engineering**
 | **3** | **إسلام حامد النحراوي** | Eslam Hamed Elnehrawy | `@eslamelnehrawy` |
 | **4** | **مجدي مفرح القمري** | Magdy Mofreh | `@Magdy-6RT` |
 | **5** | **محمد المعداوي** | Mohamed Al-Maadawy | `@username` |
-| **6** | *(Add 6th Member Name)* | *(Add English Name)* | `@username` |
+| **6** | **أميرمحمدالصباغ** | *(Add English Name)* | `@username` |
 
 > **Note for Team Members:** Please edit this table directly on GitHub to replace `@username` with your actual GitHub handle (and add the 6th member's name) so your commit appears in the repository's **Contributors** list.
 ---

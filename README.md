@@ -9,14 +9,13 @@ A web-based examination management system built for the **Software Engineering**
 | # | Student Name (Arabic) | Student Name (English) | GitHub Profile |
 | :-: | :--- | :--- | :--- |
 | **1** | **علي فتح الله العطوي** | Ali Fathallah Al-Atawi | `@AliElatawi` |
-| **2** | **علي محمد علي طوبار** | Ali Mohamed Ali Tobar | `@username` |
+| **2** | **علي محمد علي طوبار** | Ali Mohamed Ali Tobar | `@alitobar` |
 | **3** | **إسلام حامد النحراوي** | Eslam Hamed Elnehrawy | `@eslamelnehrawy` |
-| **4** | **مجدي مفرح القمري** | Magdy Mofreh | |`@Magdy-6RT|
+| **4** | **مجدي مفرح القمري** | Magdy Mofreh | `@Magdy-6RT` |
 | **5** | **محمد المعداوي** | Mohamed Al-Maadawy | `@username` |
 | **6** | *(Add 6th Member Name)* | *(Add English Name)* | `@username` |
 
 > **Note for Team Members:** Please edit this table directly on GitHub to replace `@username` with your actual GitHub handle (and add the 6th member's name) so your commit appears in the repository's **Contributors** list.
-
 ---
 
 ## 📌 Problem Statement & Overview

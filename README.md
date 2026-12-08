@@ -74,8 +74,8 @@ Make sure you have **Python 3.8+** installed on your machine.
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/alitobar/Smart-Campus.git
+cd Smart-Campus
 ```
 
 ### 3. Create a Virtual Environment & Install Dependencies

@@ -10,7 +10,7 @@ A web-based examination management system built for the **Software Engineering**
 | :-: | :--- | :--- | :--- |
 | **1** | **علي فتح الله العطوي** | Ali Fathallah Al-Atawi | `@AliElatawi` |
 | **2** | **علي محمد علي طوبار** | Ali Mohamed Ali Tobar | `@username` |
-| **3** | **إسلام حامد النحراوي** | Islam Hamed Al-Nahrawi | `@username` |
+| **3** | **إسلام حامد النحراوي** | Eslam Hamed Elnehrawy | `@eslamelnehrawy` |
 | **4** | **مجدي مفرح القمري** | Magdy Mofreh Al-Omari | `@username` |
 | **5** | **محمد المعداوي** | Mohamed Al-Maadawy | `@username` |
 | **6** | *(Add 6th Member Name)* | *(Add English Name)* | `@username` |

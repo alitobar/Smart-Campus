@@ -29,9 +29,10 @@ Managing exam seating manually across multiple halls and hundreds of students of
 
 ## 🎬 Project Demo Video
 
-<video src="https://github.com/alitobar/Smart-Campus/raw/main/docs/demo.mp4" controls width="100%"></video>
 
-[▶️ Open the video directly](./docs/demo.mp4)
+https://github.com/user-attachments/assets/1fc3bffc-813a-44a7-8f2c-91fe7f492418
+
+
 
 ---
 

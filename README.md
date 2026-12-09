@@ -27,6 +27,14 @@ Managing exam seating manually across multiple halls and hundreds of students of
 
 ---
 
+## 🎬 Project Demo Video
+
+<video src="https://github.com/alitobar/Smart-Campus/raw/main/docs/demo.mp4" controls width="100%"></video>
+
+[▶️ Open the video directly](./docs/demo.mp4)
+
+---
+
 ## ✨ Key Features
 
 * **⚡ Automated Seat Allocation (`DRAFT` Workflow):** Select available exam halls and automatically distribute registered students across valid seat numbers (`1` to `capacity`) with zero collisions.

@@ -8,11 +8,11 @@ A web-based examination management system built for the **Software Engineering**
 
 | # | Student Name (Arabic) | Student Name (English) | GitHub Profile |
 | :-: | :--- | :--- | :--- |
-| **1** | **علي فتح الله العطوي** | Ali Fathallah Al-Atawi | `@AliElatawi` |
-| **2** | **علي محمد علي طوبار** | Ali Mohamed Ali Tobar | `@alitobar` |
-| **3** | **إسلام حامد النحراوي** | Eslam Hamed Elnehrawy | `@eslamelnehrawy` |
-| **4** | **مجدي مفرح القمري** | Magdy Mofreh | `@Magdy-6RT` |
-| **5** | **محمد المعداوي** | Mohamed Al-Maadawy | `@username` |
+| **1** | **محمد المعداوي جمعه عطوه** | `@Mohamed Al-Maadawy` | `hamoqedra` |
+| **2** | **علي فتح الله العطوي** | Ali Fathallah Al-Atawi | `@AliElatawi` |
+| **3** | **علي محمد علي طوبار** | Ali Mohamed Ali Tobar | `@alitobar` |
+| **4** | **إسلام حامد النحراوي** | Eslam Hamed Elnehrawy | `@eslamelnehrawy` |
+| **5** | **مجدي مفرح القمري** | Magdy Mofreh | `@Magdy-6RT` |
 | **6** | **أمير محمد الصباغ** |Amir Mohamed ELsabagh | `@amir-elsabagh` |
 
 
